@@ -1,0 +1,231 @@
+================================================================================
+           oopsTree — UI Walkthrough (Hackathon Explanation)
+================================================================================
+
+oopsTree is an AI-powered Financial Intelligence Platform built with Streamlit.
+It takes a stock ticker, fetches live financials and regulatory filings, runs
+them through an agentic AI pipeline (LangGraph), and outputs a structured
+equity research report — all in seconds.
+
+Technology Stack: Groq LLM, GLM-4.7, Qdrant (vector DB), LangGraph, Streamlit
+Supports: US stocks (SEC EDGAR) and Indian stocks (.NS / .BO via Yahoo Finance)
+
+
+================================================================================
+  SIDEBAR (Left Panel)
+================================================================================
+
+1. BRANDING
+   - "🌳 oopsTree — Financial Intelligence Platform"
+
+2. TICKER SYMBOL INPUT
+   - Text field where the user enters a stock ticker (e.g. NVDA, AAPL,
+     RELIANCE.NS, TCS.BO).
+
+3. ANALYSIS MODE TOGGLE
+   - ⚡ Quick (Groq)  → Fast analysis using Groq LLM. Covers KPIs + risks.
+   - 🔬 Deep (GLM-4.7) → Full analysis including DCF valuation, peer
+     comparison, investment thesis, senior analyst review, and confidence
+     scoring using GLM-4.7 for deeper reasoning.
+
+4. UPLOAD RISK & MD&A DOCUMENT
+   - Optional .txt file uploader. Users can manually provide a 10-K extract
+     or Indian Annual Report. This overrides the automatic SEC/Yahoo fetch.
+
+5. FILING YEAR
+   - Numeric input for the year of the uploaded document (2000–2030).
+
+6. 🚀 RUN ANALYSIS BUTTON
+   - Triggers the entire AI agent pipeline.
+
+7. FOOTER
+   - "Powered by Groq · GLM-4.7 · Qdrant · LangGraph"
+
+
+================================================================================
+  MAIN CONTENT — LANDING PAGE (Before Running Analysis)
+================================================================================
+
+1. HERO BANNER
+   - Gradient banner with shimmer animation.
+   - Title: "🌳 oopsTree · Financial Intelligence"
+   - Tagline: "AI-powered equity research · KPI analysis · RAG risk assessment
+     · DCF valuation · Investment thesis"
+
+2. CALL-TO-ACTION
+   - Centered prompt: "Enter a ticker and click Run Analysis"
+   - Brief description of what the AI agent does.
+
+3. SIX FEATURE CARDS (2 rows × 3 columns)
+   Row 1:
+   - ⚡ Dual-Model AI   → Groq for speed, GLM-4.7 for deep reasoning.
+   - 🧠 Hybrid RAG      → Dense + sparse vectors in Qdrant with metadata
+                           grounding. Zero cross-contamination between tickers.
+   - 📐 DCF Valuation   → Deterministic DCF, WACC, and sensitivity analysis.
+                           No LLM math guessing.
+   Row 2:
+   - 🔍 Reflection Loop  → Senior Analyst AI reviews the report for data
+                           contradictions and hallucinations before finalizing.
+   - 💡 Investment Thesis → Bull & bear cases with confidence-weighted
+                           conclusions and traceable citations.
+   - 📊 Sensitivity Tables → See how valuations shift across WACC and growth
+                           rate scenarios.
+
+
+================================================================================
+  MAIN CONTENT — RESULTS (After Clicking "Run Analysis")
+================================================================================
+
+The results appear in the following sections, top to bottom:
+
+─────────────────────────────────────────────
+A. PROGRESS STEPS
+─────────────────────────────────────────────
+   A live pipeline tracker showing each stage:
+   ✔ Fetching financial data from Polygon…
+   ⟳ Analyzing KPIs with GLM-4.7…          (currently running)
+   ○ Retrieving relevant 10-K excerpts…     (pending)
+   ○ Summarizing risk factors…
+   ... etc.
+
+   Quick mode has 5 steps. Deep mode has 10 steps.
+
+─────────────────────────────────────────────
+B. 🏆 INVESTMENT CONFIDENCE BANNER (Deep Mode Only)
+─────────────────────────────────────────────
+   A prominent colored badge showing:
+   - Confidence Score (e.g. "72% — MEDIUM")
+   - Recommended Action: BUY / HOLD / SELL
+   - A conclusion paragraph summarizing the investment outlook.
+   Color-coded: Green (HIGH), Yellow (MEDIUM), Red (LOW).
+
+─────────────────────────────────────────────
+C. 📊 FINANCIAL KPIs
+─────────────────────────────────────────────
+   Four metric cards in a row:
+   1. Revenue (Latest Year)   — with YoY growth % (▲ green / ▼ red arrow)
+   2. Revenue (Previous Year) — prior year baseline
+   3. Operating Income        — latest year
+   4. Operating Margin        — latest year, with delta vs prior year
+
+   All values auto-format (e.g. $130.50B, $12.34M).
+
+─────────────────────────────────────────────
+D. 🤖 AI FINANCIAL ANALYSIS
+─────────────────────────────────────────────
+   Two side-by-side panels with LLM-generated narrative insights:
+   - 📈 Revenue Growth         — AI commentary on revenue trends
+   - 📉 Operating Margin Trend — AI commentary on margin trends
+
+─────────────────────────────────────────────
+E. ⚠️ RISK ASSESSMENT
+─────────────────────────────────────────────
+   Three columns of risk "pills" (styled tags) extracted from the 10-K /
+   annual report via RAG (Retrieval-Augmented Generation):
+   - 🏭 Industry Risks     (e.g. "GPU supply constraints")
+   - ⚙️ Operational Risks  (e.g. "Key-person dependency")
+   - 📋 Regulatory Risks   (e.g. "Export control restrictions")
+
+─────────────────────────────────────────────
+F. 🔬 PEER COMPARISON (Deep Mode Only)
+─────────────────────────────────────────────
+   Badges showing operating margin comparisons:
+   - The company's operating margin
+   - Difference vs peer average (in percentage points, green if ahead)
+   - Individual peer margins (e.g. AMD 5.2%, INTC 1.8%)
+
+─────────────────────────────────────────────
+G. 📐 DCF VALUATION (Deep Mode Only)
+─────────────────────────────────────────────
+   Four purple-themed cards:
+   1. Enterprise Value
+   2. Equity Value
+   3. Implied Share Price
+   4. WACC (Weighted Average Cost of Capital)
+
+   Expandable WACC Breakdown:
+   - Cost of Equity, Cost of Debt, Equity Weight, Debt Weight
+
+─────────────────────────────────────────────
+H. 📊 SENSITIVITY ANALYSIS (Deep Mode Only)
+─────────────────────────────────────────────
+   A data table showing implied share prices across different:
+   - Rows: WACC values
+   - Columns: Terminal Growth Rate values
+   Base case is noted below the table.
+
+─────────────────────────────────────────────
+I. 💡 INVESTMENT THESIS (Deep Mode Only)
+─────────────────────────────────────────────
+   Two cards side by side:
+   - 🟢 Bull Case (green card) — optimistic investment scenario
+   - 🔴 Bear Case (red card)  — pessimistic investment scenario
+
+─────────────────────────────────────────────
+J. 🔍 SENIOR ANALYST REVIEW (Deep Mode Only)
+─────────────────────────────────────────────
+   A reflection card showing:
+   - Status: ✅ Approved  or  ⚠️ Flagged for Review
+   - Number of revision cycles the AI went through
+   - Analyst feedback text (checking for contradictions, hallucinations, etc.)
+
+─────────────────────────────────────────────
+K. 📌 SOURCE CITATIONS
+─────────────────────────────────────────────
+   Expandable section listing each RAG citation:
+   - Source document name
+   - Chunk number
+   - Relevance score
+   - Actual text excerpt used by the LLM
+
+   This provides full traceability — every claim maps back to a source.
+
+─────────────────────────────────────────────
+L. 📄 RAW REPORT JSON
+─────────────────────────────────────────────
+   Expandable section showing the full structured JSON output from the
+   AI agent pipeline. Useful for debugging or downstream integrations.
+
+
+================================================================================
+  ARCHITECTURE SUMMARY (For Judges)
+================================================================================
+
+  User Input (Ticker + Mode)
+       │
+       ▼
+  ┌─────────────────────────────────────────────┐
+  │  Data Ingestion                             │
+  │  • SEC EDGAR (US) / Yahoo Finance (India)   │
+  │  • Manual upload fallback                   │
+  │  • Qdrant vector store (dense + sparse)     │
+  └──────────────────────┬──────────────────────┘
+                         │
+                         ▼
+  ┌─────────────────────────────────────────────┐
+  │  LangGraph Agent Pipeline                   │
+  │                                             │
+  │  fetch_financials → analyze_financials       │
+  │  → retrieve_risks (RAG) → summarize_risks   │
+  │  → peer_comparison → DCF/WACC valuation     │
+  │  → investment thesis → reflection loop      │
+  │  → confidence scoring → assemble_report     │
+  └──────────────────────┬──────────────────────┘
+                         │
+                         ▼
+  ┌─────────────────────────────────────────────┐
+  │  Streamlit Dashboard                        │
+  │  • KPI cards, risk pills, DCF cards         │
+  │  • Bull/Bear thesis, peer badges            │
+  │  • Confidence banner, citations             │
+  └─────────────────────────────────────────────┘
+
+Key Differentiators:
+  ✓ Dual-model routing (Groq for speed, GLM-4.7 for depth)
+  ✓ Hybrid RAG with dense + sparse vectors (no hallucinated data)
+  ✓ Deterministic DCF valuation (no LLM math)
+  ✓ Self-correcting reflection loop (Senior Analyst AI)
+  ✓ Full citation traceability
+  ✓ Supports both US and Indian stock markets
+
+================================================================================
